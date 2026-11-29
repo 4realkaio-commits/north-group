@@ -118,6 +118,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
+      <head>
       <Script
         id="google-tag-manager"
         src="https://www.googletagmanager.com/gtm.js?id=GTM-WMRW95PK"
@@ -132,6 +133,7 @@ export default function RootLayout({
         `}
       </Script>
 
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
