@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
 };
 
-const portfolioUrl = "https://north-group-portfolio.vercel.app/";
+const portfolioUrl = "/portfolio";
 
 const services = [
   {
@@ -118,8 +118,6 @@ export default function HomePage() {
             </a>
             <a
               href={portfolioUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               className="text-xs text-white transition hover:text-white/65"
             >
               Portfólio ↗
@@ -449,8 +447,6 @@ export default function HomePage() {
 
           <a
             href={portfolioUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="group flex min-h-[180px] flex-col justify-between border border-white/20 bg-white/[0.02] p-7 transition duration-300 hover:border-white/60 hover:bg-white/[0.045] sm:p-9"
           >
             <div className="flex items-start justify-between">
@@ -541,8 +537,6 @@ export default function HomePage() {
               </Link>
               <a
                 href={portfolioUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="transition hover:text-white"
               >
                 Portfólio ↗
@@ -563,6 +557,8 @@ export default function HomePage() {
     </main>
   );
 }
+
+
 
 
 
