@@ -1377,3 +1377,61 @@ img {
 @media(prefers-reduced-motion:reduce) {
   .ads-dashboard.is-animated .ads-line {animation:none;stroke-dashoffset:0}
 }
+/* GOOGLE ADS CAMPAIGN PROOF */
+.ads-campaign-proof {
+  width: 100%;
+  margin: 28px 0 0;
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 16px;
+  background: #101114;
+}
+
+.ads-proof-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ads-proof-heading span {
+  color: #a1a1aa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.ads-proof-heading strong {
+  color: #e8e8eb;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ads-campaign-proof img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 680px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 10px;
+  background: #090a0c;
+}
+
+@media (max-width: 600px) {
+  .ads-campaign-proof {
+    padding: 14px;
+    margin-top: 18px;
+  }
+
+  .ads-proof-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ads-campaign-proof img {
+    max-height: none;
+  }
+}
