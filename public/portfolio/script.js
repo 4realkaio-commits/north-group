@@ -139,3 +139,99 @@ if (hero && orbCore && letterN && letterG && !reduceMotion) {
   hero.addEventListener("pointermove", moveSymbol);
   hero.addEventListener("pointerleave", resetSymbol);
 }
+
+/* GOOGLE ADS - CONTAGEM E GRAFICO */
+(() => {
+  const dashboard = document.querySelector("#google-ads-dashboard");
+  if (!dashboard) return;
+
+  const counters = dashboard.querySelectorAll("[data-count]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let started = false;
+
+  const formatValue = (value, format) => {
+    if (format === "integer") {
+      return Math.round(value).toLocaleString("pt-BR");
+    }
+    if (format === "impressions") {
+      return (value / 1000).toLocaleString("pt-BR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + " mil";
+    }
+    if (format === "currency" || format === "cpc") {
+      return value.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+        minimumFractionDigits: 2
+      });
+    }
+    return String(value);
+  };
+
+  const animateCounters = () => {
+    if (started) return;
+    started = true;
+
+    const duration = 2200;
+
+    const finish = () => {
+      counters.forEach((counter) => {
+        counter.textContent = formatValue(
+          Number(counter.dataset.count),
+          counter.dataset.format
+        );
+      });
+      dashboard.classList.add("is-animated");
+    };
+
+    if (reduceMotion) {
+      finish();
+      return;
+    }
+
+    const startTime = performance.now();
+
+    counters.forEach((counter) => {
+      counter.textContent = formatValue(
+        Number(counter.dataset.from),
+        counter.dataset.format
+      );
+    });
+
+    dashboard.classList.add("is-animated");
+
+    const animate = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      counters.forEach((counter) => {
+        const target = Number(counter.dataset.count);
+        const from = Number(counter.dataset.from);
+        const current = from + (target - from) * eased;
+        counter.textContent = formatValue(current, counter.dataset.format);
+      });
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        finish();
+      }
+    };
+
+    requestAnimationFrame(animate);
+  };
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        animateCounters();
+        observer.disconnect();
+      }
+    }, { threshold: 0.2 });
+
+    observer.observe(dashboard);
+  } else {
+    animateCounters();
+  }
+})();
