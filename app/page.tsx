@@ -1,4 +1,5 @@
-﻿
+import AnimatedCounter from "./AnimatedCounter";
+
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -109,6 +110,9 @@ export default function HomePage() {
           <nav className="hidden items-center gap-6 md:flex lg:gap-8">
             <a href="#sobre" className="text-xs text-white/55 transition hover:text-white">
               Sobre
+            </a>
+            <a href="#resultados" className="text-xs text-white/55 transition hover:text-white">
+              Resultados
             </a>
             <a href="#servicos" className="text-xs text-white/55 transition hover:text-white">
               Soluções
@@ -244,6 +248,44 @@ export default function HomePage() {
               Explore ↓
             </a>
           </div>
+        </div>
+      </section>
+      <section id="resultados" className="relative scroll-mt-24 overflow-hidden border-b border-white/10 bg-[#080808] px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
+        <div className="pointer-events-none absolute -right-32 top-0 h-80 w-80 rounded-full bg-[#C6A15B]/[0.07] blur-[100px]" />
+        <div className="relative mx-auto max-w-[1400px]">
+          <div className="flex items-center gap-3">
+            <span className="h-px w-7 bg-[#C6A15B]" />
+            <span className="text-[9px] uppercase tracking-[0.25em] text-white/45">Resultados / Desempenho</span>
+          </div>
+          <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
+            <h2 className="max-w-[650px] text-3xl font-light leading-tight tracking-[-0.055em] sm:text-5xl lg:text-6xl">
+              Estratégia que se transforma em <span className="text-[#C6A15B]">resultado.</span>
+            </h2>
+            <p className="max-w-[460px] text-sm leading-7 text-white/45 lg:justify-self-end">
+              Dados reais de campanhas publicitárias conduzidas pela NORTH GROUP, reunindo indicadores de Google Ads e Meta Ads.
+            </p>
+          </div>
+          <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10 lg:grid-cols-4">
+            <div className="bg-[#080808] p-6 sm:p-8">
+              <AnimatedCounter value={200} className="text-3xl font-light tracking-tight text-white sm:text-5xl" />
+              <p className="mt-4 text-[10px] uppercase tracking-[0.16em] text-white/65">Conversas iniciadas</p>
+            </div>
+            <div className="bg-[#080808] p-6 sm:p-8">
+              <AnimatedCounter value={100000} className="text-3xl font-light tracking-tight text-white sm:text-5xl" />
+              <p className="mt-4 text-[10px] uppercase tracking-[0.16em] text-white/65">Impressões</p>
+            </div>
+            <div className="bg-[#080808] p-6 sm:p-8">
+              <AnimatedCounter value={340} className="text-3xl font-light tracking-tight text-white sm:text-5xl" />
+              <p className="mt-4 text-[10px] uppercase tracking-[0.16em] text-white/65">Cliques no Google Ads</p>
+            </div>
+            <div className="bg-[#080808] p-6 sm:p-8">
+              <AnimatedCounter value={42000} className="text-3xl font-light tracking-tight text-white sm:text-5xl" />
+              <p className="mt-4 text-[10px] uppercase tracking-[0.16em] text-white/65">Alcance somado</p>
+            </div>
+          </div>
+          <p className="mt-5 text-[10px] leading-5 text-white/30">
+            Indicadores consolidados de períodos distintos. O alcance representa a soma dos dados informados pelas plataformas, sem deduplicação entre públicos.
+          </p>
         </div>
       </section>
 
